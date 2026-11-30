@@ -23,7 +23,7 @@ lint_sbcl()
 lint_main()
 {
     lint_sbcl --eval '(ql:quickload "org.melusina.atelier/development")'\
-	      --eval '(atelier/development:lint)'
+	      --eval '(uiop:quit (atelier/development:lint))'
 }
 
 lint_main "$@"

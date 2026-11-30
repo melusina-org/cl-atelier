@@ -813,11 +813,7 @@ is called on pathnames on that list."
 		  (lint-1 pathname)))))
 	   (epilogue (hints)
 	     (format-hints-by-file-then-code t hints)
-	     (cond
-	       (*linter-interactive-p*
-		(not hints))
-	       (t
-		(uiop:quit (if hints 1 0))))))
+	     (values (if hints 1 0) hints)))
     (let ((hints nil))
       (dolist (pathname (apply #'find-regular-files pathnames))
 	(setf hints (nconc hints (handler-lint-1 (pathname pathname)))))
